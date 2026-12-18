@@ -6,7 +6,7 @@ Bigarren erronka honetan, lehenengo erronkan sortutako datu-basea ordenagailura 
 
 Hasteko, lehenengo erronkan sortutako datu-basea aurkeztuko dugu. Bertan, erabilitako entitateak, haien atributuak, arteko erlazioak eta kardinalitateak.
 
-![image1](images/image1.png)
+![image1](Argazkiak%20DatuBaseak/image1.png)
 
 **Taulen gako nagusiak (PK) eta kanpo-gakoak (FK):**
 
@@ -26,7 +26,7 @@ Hasteko, lehenengo erronkan sortutako datu-basea aurkeztuko dugu. Bertan, erabil
 
 Integritate referentziala bermatzeko, **FOREIGN KEY** gakoak erabili ditugu. Gako horien bidez, taula bateko datuak beste taula bateko erregistroekin lotu ditugu. Adibidez, PERFIL taulako NAN eremua ERABILTZAILEA taulako NAN eremuarekin lotuta dago. Gainera, ON UPDATE CASCADE eta ON DELETE CASCADE/RESTRICT aukerak erabili ditugu lotutako datuak aldatzean edo ezabatzean zer gertatuko den zehazteko.
 
-![image2](images/image2.png)
+![image2](Argazkiak%20DatuBaseak/image2.png)
 
 ## DATU-BASEAREN DISEINU FISIKOA ETA INPLEMENTAZIOA:
 
@@ -155,27 +155,27 @@ CREATE TABLE KAPITULOAK (
 );
 ```
 
-![image3](images/image3.png)
+![image3](Argazkiak%20DatuBaseak/image3.png)
 
-![image4](images/image4.png)
+![image4](Argazkiak%20DatuBaseak/image4.png)
 
-![image5](images/image5.png)
+![image5](Argazkiak%20DatuBaseak/image5.png)
 
-![image6](images/image6.png)
+![image6](Argazkiak%20DatuBaseak/image6.png)
 
-![image7](images/image7.png)
+![image7](Argazkiak%20DatuBaseak/image7.png)
 
-![image8](images/image8.png)
+![image8](Argazkiak%20DatuBaseak/image8.png)
 
-![image9](images/image9.png)
+![image9](Argazkiak%20DatuBaseak/image9.png)
 
-![image10](images/image10.png)
+![image10](Argazkiak%20DatuBaseak/image10.png)
 
-![image11](images/image11.png)
+![image11](Argazkiak%20DatuBaseak/image11.png)
 
-![image12](images/image12.png)
+![image12](Argazkiak%20DatuBaseak/image12.png)
 
-![image13](images/image13.png)
+![image13](Argazkiak%20DatuBaseak/image13.png)
 
 ### Erabilitako erramintak:
 
@@ -235,51 +235,51 @@ Sortutako SQL aginduak streaming_erronka2 datu-basean txertatu ditugu, taulen ar
 | EDUKIAK | 50 (20 pelikula, 15 doku, 15 kapitulu) |
 | IKUSI | 60 |
 
-![image14](images/image14.png)
+![image14](Argazkiak%20DatuBaseak/image14.png)
 
 ### PLANA:
 
-![image15](images/image15.png)
+![image15](Argazkiak%20DatuBaseak/image15.png)
 
 ### HARPIDETZA:
 
-![image16](images/image16.png)
+![image16](Argazkiak%20DatuBaseak/image16.png)
 
 ### ERABILTZAILEA:
 
-![image17](images/image17.png)
+![image17](Argazkiak%20DatuBaseak/image17.png)
 
-![image18](images/image18.png)
+![image18](Argazkiak%20DatuBaseak/image18.png)
 
-![image19](images/image19.png)
+![image19](Argazkiak%20DatuBaseak/image19.png)
 
-![image20](images/image20.png)
+![image20](Argazkiak%20DatuBaseak/image20.png)
 
 ### PERFIL
 
-![image21](images/image21.png)
+![image21](Argazkiak%20DatuBaseak/image21.png)
 
-![image22](images/image22.png)
+![image22](Argazkiak%20DatuBaseak/image22.png)
 
-![image23](images/image23.png)
+![image23](Argazkiak%20DatuBaseak/image23.png)
 
 ### SERIEAK
 
-![image24](images/image24.png)
+![image24](Argazkiak%20DatuBaseak/image24.png)
 
 ### EDUKIAK
 
-![image25](images/image25.png)
+![image25](Argazkiak%20DatuBaseak/image25.png)
 
-![image26](images/image26.png)
+![image26](Argazkiak%20DatuBaseak/image26.png)
 
 ### IKUSI
 
-![image27](images/image27.png)
+![image27](Argazkiak%20DatuBaseak/image27.png)
 
-![image28](images/image28.png)
+![image28](Argazkiak%20DatuBaseak/image28.png)
 
-![image29](images/image29.png)
+![image29](Argazkiak%20DatuBaseak/image29.png)
 
 ## SORTU DITUGUN KONTSULTAK:
 
@@ -294,9 +294,9 @@ INNER JOIN KAPITULOAK k ON e.ID_EDUKIAK = k.ID_EDUKIAK
 INNER JOIN SERIEAK s ON k.ID_SERIE = s.ID_SERIE;
 ```
 
-![image30](images/image30.png)
+![image30](Argazkiak%20DatuBaseak/image30.png)
 
-![image31](images/image31.png)
+![image31](Argazkiak%20DatuBaseak/image31.png)
 
 ### 2. Erabiltzaile bakoitzak egin dituen ikustaldi kopuru totala.
 
@@ -310,11 +310,11 @@ LEFT JOIN IKUSI i ON p.ID_PERFIL = i.ID_PERFIL
 GROUP BY e.NAN, e.Izena, e.Abizena;
 ```
 
-![image32](images/image32.png)
+![image32](Argazkiak%20DatuBaseak/image32.png)
 
-![image33](images/image33.png)
+![image33](Argazkiak%20DatuBaseak/image33.png)
 
-![image34](images/image34.png)
+![image34](Argazkiak%20DatuBaseak/image34.png)
 
 ### 3. Edukien zerrenda, ikustaldien arabera ordenatuta. Gehienetik gutxienera. (soilik bost ikusienak)
 
@@ -329,9 +329,9 @@ ORDER BY Ikustaldiak DESC
 LIMIT 5;
 ```
 
-![image35](images/image35.png)
+![image35](Argazkiak%20DatuBaseak/image35.png)
 
-![image36](images/image36.png)
+![image36](Argazkiak%20DatuBaseak/image36.png)
 
 ### 4. 0 ikustaldi dituzten eduki guztien zerrenda. Eduki denek ikustaldiak badauzkate, sartu ezazu eduki berri bat
 
@@ -345,7 +345,7 @@ INSERT INTO EDUKIAK (Izenburua, Deskribapena, Urtea, Adin_sailkapena, Mota)
 
 VALUES ('Erronka Berria', 'Ikustaldirik gabeko proba edukia.', 2026, 'TP', 'PELIKULAK');
 
-![image37](images/image37.png)
+![image37](Argazkiak%20DatuBaseak/image37.png)
 
 ```sql
 SELECT e.ID_EDUKIAK, e.Izenburua, e.Mota
@@ -354,9 +354,9 @@ LEFT JOIN IKUSI i ON e.ID_EDUKIAK = i.ID_EDUKIAK
 WHERE i.ID_EDUKIAK IS NULL;
 ```
 
-![image38](images/image38.png)
+![image38](Argazkiak%20DatuBaseak/image38.png)
 
-![image39](images/image39.png)
+![image39](Argazkiak%20DatuBaseak/image39.png)
 
 ### 5. Plan bakoitzeko egon diren ikustaldi kopurua.
 
@@ -371,9 +371,9 @@ LEFT JOIN IKUSI i ON pf.ID_PERFIL = i.ID_PERFIL
 GROUP BY p.ID_PLANA, p.Mota;
 ```
 
-![image40](images/image40.png)
+![image40](Argazkiak%20DatuBaseak/image40.png)
 
-![image41](images/image41.png)
+![image41](Argazkiak%20DatuBaseak/image41.png)
 
 ### 6. Suskripzioa kadukatuta edo inaktibo daukaten erabiltzaileen zerrenda (halakorik ez balego, sartu beste erabiltzaile bat)
 
@@ -387,9 +387,9 @@ INNER JOIN HARPIDETZA h ON p.ID_PLANA = h.ID_PLANA
 WHERE h.Amaiera_data < CURDATE();
 ```
 
-![image42](images/image42.png)
+![image42](Argazkiak%20DatuBaseak/image42.png)
 
-![image43](images/image43.png)
+![image43](Argazkiak%20DatuBaseak/image43.png)
 
 ### 7. Erabiltzaile bakoitzak suskripziotan gastatu duen diru kopuru totala azken hiru hilabetetan. (ez du bakio MONTH eta horrelako funtzioak erabiltzea)
 
@@ -404,11 +404,11 @@ WHERE h.Hasiera_data >= '2026-09-16'
 GROUP BY e.NAN;
 ```
 
-![image44](images/image44.png)
+![image44](Argazkiak%20DatuBaseak/image44.png)
 
-![image45](images/image45.png)
+![image45](Argazkiak%20DatuBaseak/image45.png)
 
-![image46](images/image46.png)
+![image46](Argazkiak%20DatuBaseak/image46.png)
 
 ### 8. Erabiltzaile bakoitzak suskripziotan gastatu duen diru kopuru totala, baina 20 € baino gehiago gastatu dutenak soilik.
 
@@ -423,11 +423,11 @@ GROUP BY e.NAN, e.Izena, e.Abizena
 HAVING SUM(p.Prezioa) > 20;
 ```
 
-![image47](images/image47.png)
+![image47](Argazkiak%20DatuBaseak/image47.png)
 
-![image48](images/image48.png)
+![image48](Argazkiak%20DatuBaseak/image48.png)
 
-![image49](images/image49.png)
+![image49](Argazkiak%20DatuBaseak/image49.png)
 
 ### 9. Erabiltzaile bakoitzak suskripziotan gastatu duen diru kopuru totala, baina 20 € baino gehiago gastatu dutenak soilik eta abizena A edo B letraz hasten bada.
 
@@ -443,9 +443,9 @@ GROUP BY e.NAN, e.Izena, e.Abizena
 HAVING SUM(p.Prezioa) > 20;
 ```
 
-![image50](images/image50.png)
+![image50](Argazkiak%20DatuBaseak/image50.png)
 
-![image51](images/image51.png)
+![image51](Argazkiak%20DatuBaseak/image51.png)
 
 ### 10. Guztira gure plataforman ikusi diren minutu kopurua. Horretarako honek lagundu zaitzake: https://www.datacamp.com/es/doc/mysql/mysql-timestampdiff
 
@@ -460,9 +460,9 @@ LEFT JOIN PELIKULAK p ON i.ID_EDUKIAK = p.ID_EDUKIAK
 LEFT JOIN DOKU d ON i.ID_EDUKIAK = d.ID_EDUKIAK;
 ```
 
-![image52](images/image52.png)
+![image52](Argazkiak%20DatuBaseak/image52.png)
 
-![image53](images/image53.png)
+![image53](Argazkiak%20DatuBaseak/image53.png)
 
 ### 11. Erabiltzaile bakoitzak denera ikusi dituen minutu kopurua
 
@@ -478,11 +478,11 @@ LEFT JOIN DOKU d ON i.ID_EDUKIAK = d.ID_EDUKIAK
 GROUP BY e.NAN, e.Izena, e.Abizena;
 ```
 
-![image54](images/image54.png)
+![image54](Argazkiak%20DatuBaseak/image54.png)
 
-![image55](images/image55.png)
+![image55](Argazkiak%20DatuBaseak/image55.png)
 
-![image56](images/image56.png)
+![image56](Argazkiak%20DatuBaseak/image56.png)
 
 ### 12. Zenbat minutu egon da telebista gehien ikusi dituen erabiltzailea?
 
@@ -500,9 +500,9 @@ ORDER BY Minutuak DESC
 LIMIT 1;
 ```
 
-![image57](images/image57.png)
+![image57](Argazkiak%20DatuBaseak/image57.png)
 
-![image58](images/image58.png)
+![image58](Argazkiak%20DatuBaseak/image58.png)
 
 ### 13. Zenbat minutu egon da telebista gutxien ikusi dituen erabiltzailea?
 
@@ -520,9 +520,9 @@ ORDER BY Minutu_totalak ASC
 LIMIT 1;
 ```
 
-![image59](images/image59.png)
+![image59](Argazkiak%20DatuBaseak/image59.png)
 
-![image60](images/image60.png)
+![image60](Argazkiak%20DatuBaseak/image60.png)
 
 ### 14. Zenbat eduki ezberdin ikusi ditu erabiltzaile bakoitzak?
 
@@ -540,11 +540,11 @@ LEFT JOIN IKUSI i ON pf.ID_PERFIL = i.ID_PERFIL
 GROUP BY e.NAN, e.Izena, e.Abizena;
 ```
 
-![image61](images/image61.png)
+![image61](Argazkiak%20DatuBaseak/image61.png)
 
-![image62](images/image62.png)
+![image62](Argazkiak%20DatuBaseak/image62.png)
 
-![image63](images/image63.png)
+![image63](Argazkiak%20DatuBaseak/image63.png)
 
 ### 15. Kalkulatu ezazu zenbat ikustaldi izan diren guztira eduki motaren arabera (zenbat film ikustaldi, episodio ikustaldi…). Ez baduzu zure datubasearekin dato hori ateratzea, azaldu nola egin ahal izango zitekeen.
 
@@ -557,9 +557,9 @@ LEFT JOIN IKUSI i ON e.ID_EDUKIAK = i.ID_EDUKIAK
 GROUP BY e.Mota;
 ```
 
-![image64](images/image64.png)
+![image64](Argazkiak%20DatuBaseak/image64.png)
 
-![image65](images/image65.png)
+![image65](Argazkiak%20DatuBaseak/image65.png)
 
 ### 16. Sortu itzazu beste 5 kontsulta, gutxienez 3 taula kontsultako eta klasean landutako tresnak erabiliz.(GROUP BY, COUNT, ORDER BY, LEFT JOIN, HAVING, WHERE, LIKE, AND, OR, AS, NOT …..)
 
@@ -576,9 +576,9 @@ WHERE p.Mota = 'Premium'
 ORDER BY e.Abizena;
 ```
 
-![image66](images/image66.png)
+![image66](Argazkiak%20DatuBaseak/image66.png)
 
-![image67](images/image67.png)
+![image67](Argazkiak%20DatuBaseak/image67.png)
 
 #### 16.2 Serie bakoitzeko bistaratzeak guztiak:
 
@@ -591,9 +591,9 @@ GROUP BY s.ID_SERIE
 ORDER BY Ikustaldiak DESC;
 ```
 
-![image68](images/image68.png)
+![image68](Argazkiak%20DatuBaseak/image68.png)
 
-![image69](images/image69.png)
+![image69](Argazkiak%20DatuBaseak/image69.png)
 
 #### 16.3 2020tik aurrera ikusitako filmak:
 
@@ -606,9 +606,9 @@ WHERE e.Urtea >= 2020
 GROUP BY e.ID_EDUKIAK;
 ```
 
-![image70](images/image70.png)
+![image70](Argazkiak%20DatuBaseak/image70.png)
 
-![image71](images/image71.png)
+![image71](Argazkiak%20DatuBaseak/image71.png)
 
 #### 16.4 Dokumentalak ikusi dituzten A hasten diren erabiltzaileak:
 
@@ -621,9 +621,9 @@ INNER JOIN EDUKIAK ed ON i.ID_EDUKIAK = ed.ID_EDUKIAK
 WHERE ed.Mota = 'DOKU' AND e.Izena LIKE 'A%';
 ```
 
-![image72](images/image72.png)
+![image72](Argazkiak%20DatuBaseak/image72.png)
 
-![image73](images/image73.png)
+![image73](Argazkiak%20DatuBaseak/image73.png)
 
 #### 16.5 2 eduki edo gehiago ikusi dituzten profilak:
 
@@ -636,9 +636,9 @@ GROUP BY pf.ID_PERFIL
 HAVING COUNT(i.ID_EDUKIAK) >= 2;
 ```
 
-![image74](images/image74.png)
+![image74](Argazkiak%20DatuBaseak/image74.png)
 
-![image75](images/image75.png)
+![image75](Argazkiak%20DatuBaseak/image75.png)
 
 ## TRANSAKZIOAK (HAINBAT TAULETAN BATERA DATUAK SARTZEA):
 
