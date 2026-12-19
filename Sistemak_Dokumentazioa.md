@@ -229,11 +229,46 @@ Alerta benetan saltatzen duela frogatzeko, PowerShell bidez CPU estres-proba bat
 
 ## 10. WDS zerbitzua — Sistema eragilearen instalazioa sare bidez (I.E. 8)
 
-> *(Atal hau etxean WDS konfiguratu eta PXE instalazioa egiaztatutakoan kapturarekin osatzeko)*
+### 10.1. WDS konfigurazioa, sare isolatua eta irudiak
+- **Servicios de implementación de Windows (WDS)** rola instalatu da (*Servidor de implementación* eta *Servidor de transporte*), **Active Directory-rekin integratuta** eta instalazio-karpeta **`E:\RemoteInstall`** (RAID 5 bolumenean, `C:` sistema-partiziotik kanpo) ezarrita.
 
-### 10.1. WDS konfigurazioa eta irudiak
-- **Servicios de implementación de Windows (WDS)** rola instalatuta (`E:\RemoteInstall` karpetan, Active Directory-rekin integratuta eta Proxy DHCP aukerekin).
-- **Abio-irudia (`boot.wim`)** eta **instalazio-irudia (`install.wim`)** kargatuta.
+![WDS rola instalatuta](Argazkiak%20Sistemak/15%20WDS%20instalatu.png)
+
+![RemoteInstall karpeta RAID 5 bolumenean](Argazkiak%20Sistemak/15.1%20RemoteInstall.png)
+- **Konfigurazio bereziak (ez-lehenetsiak):**
+  1. **Proxy DHCP (2 aukerak markatuta):** WDS eta DHCP zerbitzuak zerbitzari berean (`ARTABURU`, `192.168.2.3`) daudenez, *"No escuchar en los puertos DHCP"* eta *"Configurar las opciones de DHCP para indicar que este servidor es también un servidor PXE"* (`060 PXEClient`) markatu dira.
+  2. **PXE erantzuna eta abio-direktiba:** *"Responder a todos los equipos cliente (conocidos y desconocidos)"* ezarri da eta *Propiedades → Arranque* fitxan **"Continuar siempre con el arranque PXE"** aktibatu da (F12 sakatzeko itxaron gabe zuzenean abiarazteko). Gainera, WDS zerbitzua eskuz abiarazi da (*Todas las tareas → Iniciar*) egoera aktibora pasatzeko.
+  3. **Sare isolatua (`LAN Segment: WDS_Red`) eta DHCP:** proban kanpoko DHCP bideratzaileekin gatazkarik ez izateko, `Windows Server 2025` eta `WDS Proba` makina birtualak VMware-ko **`WDS_Red`** LAN segmentu berean konektatu dira, `ARTABURU`-ko DHCP eremua (`192.168.2.4` – `192.168.2.19`) aktibatuz.
+  4. **Secure Boot desgaituta bezeroan:** `WDS Proba` makina birtualean (*VMware Settings → Options → Advanced*) **`Enable secure boot`** desmarkatu da UEFI PXE abioa blokeatu ez zedin.
+- **Kargatutako irudiak:**
+  - **Abio-irudia (*Imágenes de arranque*):** `Win10_21H1_Spanish_x64.iso` ISOko `sources\boot.wim`.
+  - **Instalazio-irudia (*Imágenes de instalación*):** `Windows_Bezeroak` taldean kargatutako **Windows 11 25H2** (`sources\install.wim`, edizio bakarra aukeratuz azkarrago kargatzeko).
+
+![ISOa CD/DVD unitatean konektatuta](Argazkiak%20Sistemak/15.2%20CD-DVD-en%20windows%2010-11%20instalatu.png)
+
+![Abio-irudia (boot.wim) kargatuta](Argazkiak%20Sistemak/15.3%20Imagen%20de%20arranque.png)
+
+![Instalazio-irudia (edizio bakarra hautatuta)](Argazkiak%20Sistemak/15.4%20Imagenes%20de%20instalaion-en%20edizio%201%20bakarrik%20aukeratu.png)
+
+![WDS zerbitzaria instalatzeko prest](Argazkiak%20Sistemak/15.5%20Instalatzeko%20prest.png)
 
 ### 10.2. Sare bidezko (PXE) instalazio-proba
-- Sistema eragilerik gabeko makina birtual berri bat saretik (**PXE**) abiarazi da, DHCP bidez IPa jaso eta `ARTABURU` (`192.168.2.3`) zerbitzaritik Windows sistema eragilea sare bidez instalatu dela egiaztatu da.
+Sistema eragilerik eta ISOrik gabeko makina birtual berri bat (**`WDS Proba`**) sortu eta `WDS_Red` LAN segmentuan konektatu da. Saretik (**EFI Network / PXE**) abiaraztean DHCP bidez IPa jaso du, `ARTABURU` (`192.168.2.3`) zerbitzaritik `boot.wim` kargatu du, `liza\Administrador` kredentzialekin autentifikatu da eta **Windows 11** sistema eragilea sare bidez osorik instalatu da (`WDS-Proba` erabiltzailearekin mahaigainera iritsiz).
+
+![Makina birtual berria sistema eragilerik gabe sortzen](Argazkiak%20Sistemak/15.6%20Makina%20berria%20sortu%20eta%20gero%20instalatuko%20duzula%20markatu.png)
+
+![Bezero berria WDS_Red LAN segmentuan](Argazkiak%20Sistemak/15.7%20LAN%20jartzen%20diogu%20.png)
+
+![Sare bidezko instalazioaren hasiera 1](Argazkiak%20Sistemak/15.8%20Instalazioa%20.png)
+
+![Sare bidezko instalazioaren hasiera 2](Argazkiak%20Sistemak/15.8%20Instalazioa2.png)
+
+![Windows 11 sare bidez instalatzen](Argazkiak%20Sistemak/15.9%20Instalatzen.png)
+
+![Windows 11 osorik instalatuta WDS bidez](Argazkiak%20Sistemak/15.10%20Instalatuta.png)
+
+> **Konpondutako gorabeherak (WDS eta PXE):**
+> 1. **Windows 11 25H2 `boot.wim` desuso-errorea:** Hasieran Windows 11 25H2-ren `boot.wim` erabiltzean, bezeroak PXE bidez abiarazten zuen baina *"Servicios de implementación de Windows funcionalidad del cliente está en desuso parcialmente"* mezua atera eta **Aceptar** sakatzean berrabiarazi egiten zen (Microsoftek WDS bezero grafikoa kendu duelako 24H2/25H2 `boot.wim`-etik). **Konponbidea:** abio-irudi gisa **Windows 10 (`Win10_21H1`)** ISOko `boot.wim` erabili da, instalazio-irudi gisa **Windows 11 25H2** mantenduz; horrela Windows 11 arazorik gabe instalatu da sare bidez.
+> 2. **Bigarren sare-txartela eta WDS geldituta:** Hasierako proban `WDS_Red` bigarren sare-txartelean (`Network Adapter 2`) zegoen IPrik gabe eta WDS zerbitzua geldituta (karratu beltza). Bigarren txartela kendu, `Network Adapter` nagusia `WDS_Red`-era pasatu eta WDS + DHCP zerbitzuak abiaraziz konpondu da.
+> 3. **Windows 11 OOBE Internetik gabeko sarean:** Sare isolatuan Internetik ez zegoenez, hasierako konfigurazioan `Shift + F10` → `start ms-cxh:localonly` komandoa erabili da `WDS-Proba` kontu lokala sortu eta mahaigainera sartzeko.
+
