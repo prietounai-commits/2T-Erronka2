@@ -5,13 +5,13 @@ var y = 0;
 
 /* Ekuazioak eta alertak */
 if (Number.isInteger(x) == true && mota == "filma") {
-  y = x + 2;
+  y = (x * x) + x + 2;
   alert("Filmaren alokairuaren kostua: " + y + "€");
   document.write("<p class='h3'>Alokairuaren kostua: " + y + "€</p>");
 }
 
 if (Number.isInteger(x) == true && mota == "telesaila") {
-  y = (x * x) + x + 2;
+  y = x + 2;
   alert("Telesailaren alokairuaren kostua: " + y + "€");
   document.write("<p class='h3'>Alokairuaren kostua: " + y + "€</p>");
 }
