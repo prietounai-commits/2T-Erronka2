@@ -24,7 +24,7 @@ if (plana == "3") {
 
 if (plana != "1" && plana != "2" && plana != "3") {
   alert("Errorea: Aukeratutako plana ez da zuzena.");
-  document.write("<p class='h3'>Harpidetzaren kostua: errorea </p>");
+  document.write("<p class='h3'>Harpidetzaren kostua: Errorea </p>");
 }
 /* Harpidetzaren kostua eta berriz kalkulatzeko botoia */
 document.write("<a class='a' href='javascript:location.reload()'>Berriz kalkulatu</a>");
