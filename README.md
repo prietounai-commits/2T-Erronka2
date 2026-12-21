@@ -7,7 +7,7 @@
     <a href="Sistemak_Dokumentazioa.html" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 8px 16px; margin: 4px; background: #1f2937; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">Sistemak</a>
     <a href="DatuBaseak_Dokumentazioa.html" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 8px 16px; margin: 4px; background: #1f2937; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">Datu-Baseak</a>
     <a href="Markatze_Dokumentazioa.html" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 8px 16px; margin: 4px; background: #1f2937; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">Markatze</a>
-    <a href="https://github.com/prietounai-commits/2T-Erronka2/tree/main/Digitalizazioa" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 8px 16px; margin: 4px; background: #1f2937; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">Digitalizazioa</a>
+    <a href="Digitalizazioa_Dokumentazioa.md" target="_blank" rel="noopener noreferrer" style="display: inline-block; padding: 8px 16px; margin: 4px; background: #1f2937; color: #ffffff; text-decoration: none; border-radius: 8px; font-weight: 600;">Digitalizazioa</a>
   </p>
 </div>
 
