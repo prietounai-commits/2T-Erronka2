@@ -7,18 +7,20 @@ var y = 0;
 if (Number.isInteger(x) == true && mota == "filma") {
   y = x + 2;
   alert("Filmaren alokairuaren kostua: " + y + "€");
+  document.write("<p class='h3'>Alokairuaren kostua: " + y + "€</p>");
 }
 
 if (Number.isInteger(x) == true && mota == "telesaila") {
   y = (x * x) + x + 2;
   alert("Telesailaren alokairuaren kostua: " + y + "€");
+  document.write("<p class='h3'>Alokairuaren kostua: " + y + "€</p>");
 }
 
 if (Number.isInteger(x) == false || mota != "filma" && mota != "telesaila") {
   alert("Errorea: Sartutako hilabete kopurua ez da zenbaki oso bat edo mota ez da zuzena.");
   document.write("<p class='alertaErrorea'>Errorea gertatu da. Mesedez, saiatu berriro.</p>");
+  document.write("<p class='h3'>Alokairuaren kostua: Errorea</p>");
 }
 
-/* Alokairuaren kostua eta berriz kalkulatzeko botoia */
-document.write("<p class='h3'>Alokairuaren kostua: " + y + "€</p>");
+/* Berriz kalkulatzeko botoia */
 document.write("<button onclick='location.reload()'>Berriz kalkulatu</button>");
