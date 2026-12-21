@@ -47,7 +47,7 @@ Plana ez bada 1, 2 edo 3, errore mezu bat ateratzen da.
  
 ## Alokairuaren kalkulua
  
-Alokairua.js-k zer alokatu nahi den (filma edo telesaila) eta zenbat hilabetez galdetzen du. Formulak hauek dira (x = hilabeteak):
+Alokairua.js-k zer alokatu nahi den (filma edo telesaila) eta zenbat hilabetez galdetzen du. Formulak hauek dira:
  
 - **Filma:** x + 2
 - **Telesaila:** x² + x + 2

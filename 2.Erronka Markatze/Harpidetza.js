@@ -6,23 +6,26 @@ var guztira = 0;
 /* Sartu 1, 2 edo 3 plan bat aukeratzeko. Ez badira zuzenak errorea eta alerta */
 if (plana == "1") {
   guztira = 5.99 * hilabeteak;
-  alert("Basic plana aukeratu duzu. Kostu totala: " + guztira + "€");
+  alert("Basic plana aukeratu duzu. Kostu totala: " + guztira.toFixed(2) + "€");
+  document.write("<p class='h3'>Harpidetzaren kostua: " + guztira.toFixed(2) + "€</p>");
 }
 
 if (plana == "2") {
   guztira = 11.99 * hilabeteak;
-  alert("Pro plana aukeratu duzu. Kostu totala: " + guztira + "€");
+  alert("Pro plana aukeratu duzu. Kostu totala: " + guztira.toFixed(2) + "€");
+  document.write("<p class='h3'>Harpidetzaren kostua: " + guztira.toFixed(2) + "€</p>");
 }
 
 if (plana == "3") {
   guztira = 18.99 * hilabeteak;
-  alert("Premium plana aukeratu duzu. Kostu totala: " + guztira + "€");
+  alert("Premium plana aukeratu duzu. Kostu totala: " + guztira.toFixed(2) + "€");
+  document.write("<p class='h3'>Harpidetzaren kostua: " + guztira.toFixed(2) + "€</p>");
 }
 
 if (plana != "1" && plana != "2" && plana != "3") {
   alert("Errorea: Aukeratutako plana ez da zuzena.");
+  document.write("<p class='h3'>Harpidetzaren kostua: errorea </p>");
 }
 /* Harpidetzaren kostua eta berriz kalkulatzeko botoia */
-document.write("<p class='h3'>Harpidetzaren kostua: " + guztira + "€</p>");
-document.write("<button onclick='location.reload()'>Berriz kalkulatu</button>");
+document.write("<a class='a' href='javascript:location.reload()'>Berriz kalkulatu</a>");
 

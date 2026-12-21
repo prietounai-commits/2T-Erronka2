@@ -23,4 +23,4 @@ if (Number.isInteger(x) == false || mota != "filma" && mota != "telesaila") {
 }
 
 /* Berriz kalkulatzeko botoia */
-document.write("<button onclick='location.reload()'>Berriz kalkulatu</button>");
+document.write("<a class='a' href='javascript:location.reload()'>Berriz kalkulatu</a>");
