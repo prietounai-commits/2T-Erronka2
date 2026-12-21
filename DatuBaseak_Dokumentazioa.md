@@ -2,6 +2,52 @@
 
 Bigarren erronka honetan, lehenengo erronkan sortutako datu-basea ordenagailura pasatzea eskatu digute, MySQL/MariaDB (XAMPP) erabiliz. Dokumentazio honetan, datu-basearen egitura, diseinu fisikoa eta egindako kontsultak azalduko ditugu.
 
+
+---
+
+## AURKIBIDEA
+
+- [DATU BASEA](#datu-basea)
+- [DATU-BASEAREN DISEINU FISIKOA ETA INPLEMENTAZIOA](#datu-basearen-diseinu-fisikoa-eta-inplementazioa)
+  - [Eredu erlazionaleko taulak](#eredu-erlazionaleko-taulak)
+  - [Erabilitako erramintak](#erabilitako-erramintak)
+  - [Osotasun arauak (PK eta FK kontatu gabe)](#osotasun-arauak-pk--eta-fk-kontatu-gabe)
+  - [Datuak sortzeko erabilitako Prompt-a](#datuak-sortzeko-erabilitako-prompt-a)
+  - [PLANA](#plana)
+  - [HARPIDETZA](#harpidetza)
+  - [ERABILTZAILEA](#erabiltzailea)
+  - [PERFIL](#perfil)
+  - [SERIEAK](#serieak)
+  - [EDUKIAK](#edukiak)
+  - [IKUSI](#ikusi)
+- [SORTU DITUGUN KONTSULTAK](#sortu-ditugun-kontsultak)
+  - [1. Zuen datubaseko seriei buruzko informazioa atera (edukiaren_id, kapituloaren tituloa, kapituloaren xehetasunak, seriearen denboraldia edo tituloa, seriearen izena).](#1-zuen-datubaseko-seriei-buruzko-informazioa-atera-edukiaren_id-kapituloaren-tituloa-kapituloaren-xehetasunak-seriearen-denboraldia-edo-tituloa-seriearen-izena)
+  - [2. Erabiltzaile bakoitzak egin dituen ikustaldi kopuru totala.](#2-erabiltzaile-bakoitzak-egin-dituen-ikustaldi-kopuru-totala)
+  - [3. Edukien zerrenda, ikustaldien arabera ordenatuta. Gehienetik gutxienera. (soilik bost ikusienak)](#3-edukien-zerrenda-ikustaldien-arabera-ordenatuta-gehienetik-gutxienera-soilik-bost-ikusienak)
+  - [4. 0 ikustaldi dituzten eduki guztien zerrenda. Eduki denek ikustaldiak badauzkate, sartu ezazu eduki berri bat](#4-0-ikustaldi-dituzten-eduki-guztien-zerrenda-eduki-denek-ikustaldiak-badauzkate-sartu-ezazu-eduki-berri-bat)
+  - [5. Plan bakoitzeko egon diren ikustaldi kopurua.](#5-plan-bakoitzeko-egon-diren-ikustaldi-kopurua)
+  - [6. Suskripzioa kadukatuta edo inaktibo daukaten erabiltzaileen zerrenda (halakorik ez balego, sartu beste erabiltzaile bat)](#6-suskripzioa-kadukatuta-edo-inaktibo-daukaten-erabiltzaileen-zerrenda-halakorik-ez-balego-sartu-beste-erabiltzaile-bat)
+  - [7. Erabiltzaile bakoitzak suskripziotan gastatu duen diru kopuru totala azken hiru hilabetetan. (ez du bakio MONTH eta horrelako funtzioak erabiltzea)](#7-erabiltzaile-bakoitzak-suskripziotan-gastatu-duen-diru-kopuru-totala-azken-hiru-hilabetetan-ez-du-bakio-month-eta-horrelako-funtzioak-erabiltzea)
+  - [8. Erabiltzaile bakoitzak suskripziotan gastatu duen diru kopuru totala, baina 20 € baino gehiago gastatu dutenak soilik.](#8-erabiltzaile-bakoitzak-suskripziotan-gastatu-duen-diru-kopuru-totala-baina-20--baino-gehiago-gastatu-dutenak-soilik)
+  - [9. Erabiltzaile bakoitzak suskripziotan gastatu duen diru kopuru totala, baina 20 € baino gehiago gastatu dutenak soilik eta abizena A edo B letraz hasten bada.](#9-erabiltzaile-bakoitzak-suskripziotan-gastatu-duen-diru-kopuru-totala-baina-20--baino-gehiago-gastatu-dutenak-soilik-eta-abizena-a-edo-b-letraz-hasten-bada)
+  - [10. Guztira gure plataforman ikusi diren minutu kopurua.](#10-guztira-gure-plataforman-ikusi-diren-minutu-kopurua-horretarako-honek-lagundu-zaitzake-httpswwwdatacampcomesdocmysqlmysql-timestampdiff)
+  - [11. Erabiltzaile bakoitzak denera ikusi dituen minutu kopurua](#11-erabiltzaile-bakoitzak-denera-ikusi-dituen-minutu-kopurua)
+  - [12. Zenbat minutu egon da telebista gehien ikusi dituen erabiltzailea?](#12-zenbat-minutu-egon-da-telebista-gehien-ikusi-dituen-erabiltzailea)
+  - [13. Zenbat minutu egon da telebista gutxien ikusi dituen erabiltzailea?](#13-zenbat-minutu-egon-da-telebista-gutxien-ikusi-dituen-erabiltzailea)
+  - [14. Zenbat eduki ezberdin ikusi ditu erabiltzaile bakoitzak?](#14-zenbat-eduki-ezberdin-ikusi-ditu-erabiltzaile-bakoitzak)
+  - [15. Kalkulatu ezazu zenbat ikustaldi izan diren guztira eduki motaren arabera (zenbat film ikustaldi, episodio ikustaldi…). Ez baduzu zure datubasearekin dato hori ateratzea, azaldu nola egin ahal izango zitekeen.](#15-kalkulatu-ezazu-zenbat-ikustaldi-izan-diren-guztira-eduki-motaren-arabera-zenbat-film-ikustaldi-episodio-ikustaldi-ez-baduzu-zure-datubasearekin-dato-hori-ateratzea-azaldu-nola-egin-ahal-izango-zitekeen)
+  - [16. Sortu itzazu beste 5 kontsulta, gutxienez 3 taula kontsultako eta klasean landutako tresnak erabiliz.](#16-sortu-itzazu-beste-5-kontsulta-gutxienez-3-taula-kontsultako-eta-klasean-landutako-tresnak-erabilizgroup-by-count-order-by-left-join-having-where-like-and-or-as-not-)
+    - [16.1 Premium plana duten erabiltzaileak eta haien profilak](#161-premium-plana-duten-erabiltzaileak-eta-haien-profilak)
+    - [16.2 Serie bakoitzeko bistaratzeak guztiak](#162-serie-bakoitzeko-bistaratzeak-guztiak)
+    - [16.3 2020tik aurrera ikusitako filmak](#163-2020tik-aurrera-ikusitako-filmak)
+    - [16.4 Dokumentalak ikusi dituzten A hasten diren erabiltzaileak](#164-dokumentalak-ikusi-dituzten-a-hasten-diren-erabiltzaileak)
+    - [16.5 2 eduki edo gehiago ikusi dituzten profilak](#165-2-eduki-edo-gehiago-ikusi-dituzten-profilak)
+- [TRANSAKZIOAK (HAINBAT TAULETAN BATERA DATUAK SARTZEA)](#transakzioak-hainbat-tauletan-batera-datuak-sartzea)
+  - [1. Transakzioa (EDUKIAK + DOKU)](#1-transakzioa-edukiak--doku)
+  - [2. Transakzioa (ERABILTZAILEA + PERFIL)](#2-transakzioa-erabiltzailea--perfil)
+
+---
+
 ## DATU BASEA:
 
 Hasteko, lehenengo erronkan sortutako datu-basea aurkeztuko dugu. Bertan, erabilitako entitateak, haien atributuak, arteko erlazioak eta kardinalitateak.
