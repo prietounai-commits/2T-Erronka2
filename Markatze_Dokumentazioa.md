@@ -43,11 +43,11 @@ Harpidetza.js-k plana (1, 2 edo 3) eta hilabete kopurua galdetzen ditu, eta prez
 guztira = hilabeteko prezioa * hilabeteak
 ```
  
-Plana ez bada 1, 2 edo 3, errore mezu bat ateratzen da.
+Plana ez bada 1, 2 edo 3, errore mezu bat ateratzen da eta 0€ kostua ez da aterako, errorea emango du.
  
 ## Alokairuaren kalkulua
  
-Alokairua.js-k zer alokatu nahi den (filma edo telesaila) eta zenbat hilabetez galdetzen du. Formulak hauek dira (x = hilabeteak):
+Alokairua.js-k zer alokatu nahi den (filma edo telesaila) eta zenbat hilabetez galdetzen du. Formulak hauek dira:
  
 - **Filma:** x + 2
 - **Telesaila:** x² + x + 2
@@ -56,19 +56,17 @@ Sarrera okerra bada (mota ezezaguna edo zenbaki osoa ez dena), errore mezua ater
  
 ## Estiloa
  
-Atzeko kolore beltza eta gune gorriak, Netflix-en antzera. Azalek ertz borobilduak eta itzal gorria dute, eta gainetik pasatzean pixka bat handitzen dira. Flexbox erabili dugu azalak eta planak kokatzeko.
+Atzeko kolore beltza eta gune gorriak, Netflix-en antzera. Azalek itzal gorria dute. Flexbox erabili dugu azalak eta planak kokatzeko.
 
 ## CSS
  
-Estilo guztiak `2T.css` fitxategi bakarrean daude, eta orri guztiek berdina erabiltzen dute. Klaseen bidez estilatu dugu gehienbat (`.body`, `.h1`, `.kutxa`...).
+Estilo guztiak `2T.css` fitxategi bakarrean daude, eta orri guztiek berdina erabiltzen dute. Klaseen bidez estilatu dugu gehienbat (`.body`, `.h1`, `.nav`...).
  
 Netflix-en itxura bilatu dugu: atzeko kolore beltza  eta gorria ( botoietan, izenburuetan eta hover-etan).
  
 - **Menua:** `ul` bat da, flexbox-ekin zentratuta. Estekak zuriak dira, eta gainetik pasatzean gorri bihurtzen dira.
 
-- **Azalak:** ertz borobilduak, ertz urdin argia eta itzal gorria. Hover-ean pixka bat handitzen dira (transform: scale).
-
-- **Kokapena:** azalak flexbox-ekin jarri ditugu, `gap: 60px` eta `flex-wrap: wrap`; horrela pantaila estutzen denean hurrengo lerrora pasatzen dira.
+- **Kokapena:** azalak flexbox-ekin jarri ditugu, `gap` eta `flex-wrap: wrap`; horrela pantaila estutzen denean hurrengo lerrora pasatzen dira.
 
 - **Harpidetza planak:** hiru `table`, bakoitza esteka baten barruan, `30%` zabalerarekin lerro batean.
 
